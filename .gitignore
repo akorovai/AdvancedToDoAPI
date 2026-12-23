@@ -38,3 +38,7 @@ build/
 ### Ignore database files ###
 *.db
 
+
+### Local data and logs ###
+data/
+logs/

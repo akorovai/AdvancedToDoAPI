@@ -1,66 +1,52 @@
-AdvancedToDoAPI
+# Advanced To-Do API
 
-This is a Spring Boot application for managing to-do tasks. It allows users to create, view, modify, and delete
-categories and tasks. The application also supports sorting tasks and tracking task history.
+A REST API for tasks that are more than a checkbox: tasks have categories, priorities, due dates, subtasks, a workflow and a history of changes.
 
-Features:
+**Stack:** Java 17 · Spring Boot 3 · Spring Data JPA · H2 · ModelMapper · Log4j2 · springdoc OpenAPI · JUnit 5 · Mockito
 
-    Category Management
-        Create new categories
-        View all categories
-        Modify existing categories
-        Delete categories
-    Task Management
-        Create new tasks with titles, descriptions, due dates, priorities, and categories
-        View all tasks
-        Get a specific task by ID
-        Modify existing tasks
-        Delete tasks
-        Move tasks to the next or previous step in their workflow
-        Sort tasks by status or due date
-    Task History
-        Track changes made to tasks
+## Task types
 
-Technologies Used:
+| Type | Subtasks | How it moves forward |
+|---|---|---|
+| `SIMPLE` | None | `CREATED` → `IN_PROGRESS` → `DONE` |
+| `ORDERED` | At least two | Subtasks are completed one by one, in order |
+| `SUMMARY` | At least two | Subtasks are completed in any order. The task is done when all of them are |
 
-    Spring Boot (including Spring MVC, Spring Data JPA)
-    JPA (Hibernate)
-    Lombok
-    ModelMapper
-    Log4j (for logging)
-    H2 (in-memory database for development and testing)
-    Springdoc OpenAPI (for API documentation with Swagger UI)
-    Spring Boot Devtools (for improved development experience)
-    Unit and Integration Testing with JUnit, Mockito, AssertJ, and Hamcrest
+Creating, changing, moving or deleting a task adds a record to its history.
 
-Clone the Repository:
+## API
 
-    Use Git to clone this repository to your local machine.
+| Method | Path | Description |
+|---|---|---|
+| `GET` | `/categories` | List categories |
+| `POST` | `/categories` | Create a category |
+| `PUT` | `/categories/{id}` | Change a category |
+| `DELETE` | `/categories/{id}` | Delete a category |
+| `GET` | `/tasks/{id}` | Get a task with its subtasks |
+| `GET` | `/tasks/sorted` | List tasks sorted by status or due date |
+| `POST` | `/tasks` | Create a task |
+| `PUT` | `/tasks/{id}` | Change a task |
+| `PUT` | `/tasks/{id}/next` | Move a task one step forward |
+| `PUT` | `/tasks/{id}/previous` | Move a task one step back |
+| `DELETE` | `/tasks/{id}` | Delete a task |
+| `GET` | `/tasks-history` | Browse the history of changes |
 
-Install Prerequisites:
+## Quick start
 
-    Ensure you have Java 17 (or later) and Maven installed on your system.
+You need JDK 17 and Maven.
 
-Build the Project:
+```bash
+git clone https://github.com/akorovai/AdvancedToDoAPI.git
+cd AdvancedToDoAPI
+mvn spring-boot:run
+```
 
-    Open a terminal or command prompt and navigate to the project directory.
-    Run the command mvn clean install to build the project.
+Swagger UI opens at `http://localhost:8080/advanced-to-do-api`. The app uses a local H2 database in `data/`, recreates it on every start and fills it with sample tasks.
 
-Configure Database Connection:
+## Tests
 
-    Edit the application.properties file located in src/main/resources.
-    Update the database connection details according to your database configuration.
+36 unit and integration tests cover the controllers, services and a repository:
 
-Run the Application:
-
-    In your terminal, run the command mvn spring-boot:run to start the application.
-
-API Documentation:
-
-The API is documented using Spring REST Docs. You can view the API documentation
-at http://localhost:8080/advanced-to-do-api
-
-Testing:
-
-The project includes unit and integration tests using JUnit and Mockito. You can run the tests using mvn test.
-
+```bash
+mvn test
+```

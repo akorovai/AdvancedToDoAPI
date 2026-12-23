@@ -1,7 +1,7 @@
 <Configuration status="WARN">
 
     <Properties>
-        <Property name="logDir">./src/main/resources/logs/</Property>
+        <Property name="logDir">./logs/</Property>
         <Property name="logPattern">%d{HH:mm:ss.SSS} [%t] %-5level %logger{36} [%t] %class{1.} - %msg%n</Property>
     </Properties>
 
